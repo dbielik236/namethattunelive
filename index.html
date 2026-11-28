@@ -142,14 +142,14 @@ header {
   font-size:13px !important;
   color:#B8D2DD !important;
   margin-top:17px;
+  line-height: 1.5 !important;
 }
 
-/* Decorative music illustration */
 
 
 
 .intro {
-  text-align:center;
+  
   padding:85px 8% 65px;
   max-width:1000px;
   margin:auto;
@@ -167,8 +167,28 @@ header {
   color:#5D7079;
 }
 
+.intro-image-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.intro-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#intro-quote {
+  width: 50%; 
+  margin: 0 auto; 
+  background-color: #10384B; 
+  margin-top: 40px;
+}
+
 .rounds {
-  padding:75px 8%;
+  padding:60px 8%;
   background:linear-gradient(120deg,#065B7A,#10384B);
   text-align:center;
 }
@@ -273,7 +293,7 @@ header {
 
 .bring-it {
   text-align:center;
-  padding:85px 8%;
+  padding:60px 8%;
   max-width:950px;
   margin:auto;
 }
@@ -316,6 +336,12 @@ footer strong {
   color:var(--teal);
 }
 
+@media(max-width: 850px) {
+  #top-image-2 {
+    display: block !important;
+  }
+}
+
 @media(max-width:750px) {
   header {
     padding:20px 6%;
@@ -329,14 +355,15 @@ footer strong {
 
   .hero {
     grid-template-columns:1fr;
-    text-align:center;
+    
     padding:65px 7% 45px;
     gap:10px;
   }
 
-  .hero p {
-    margin-left:auto;
-    margin-right:auto;
+  
+
+  .button {
+    width: 75%;
   }
 
   .visual {
@@ -353,6 +380,25 @@ footer strong {
 
   .intro {
     padding:65px 8%;
+  }
+
+  #top-image {
+    display: none;
+  }
+
+  #top-image-2 {
+    display: none !important;
+  }
+
+  #bottom-image {
+    display: block !important;
+    margin-bottom: 40px;
+  }
+}
+
+@media(max-width:650px) {
+  #intro-quote {
+    width: 100%;
   }
 }
 
@@ -372,7 +418,7 @@ footer strong {
 <body>
 
   <header>
-    <div class="logo">GUS & JEAN present:</div>
+    <div class="logo"></div>
     <a href="../team.html" class="header-join">
       Have a game code? <strong class="join-button">Join a Game →</strong>
     </a>
@@ -382,7 +428,7 @@ footer strong {
     <div>
       <div class="eyebrow">A live musical game show</div>
   
-      <h1>It's time to <span>Name That Tune - LIVE!</span></h1>
+      <h1>It's time to <span>Name That Tune LIVE!</span></h1>
   
       <p>
         Forget the recorded clips and ordinary trivia questions.
@@ -392,14 +438,15 @@ footer strong {
         friendly competition, and plenty of memorable moments.
       </p>
   
-      <a href="#bring-it" class="button">Bring the Experience to Your Event →</a>
+      <a href="#bring-it" class="button">Bring this experience to your event! →</a>
   
       <p class="hero-note">
-        Five rounds. Live performances. An unforgettable experience.
+       An unforgettable night of fun, teamwork, and musical memories!
       </p>
     </div>
     <div>
-      <img style="width: 100%; border-radius: 12px;" src="hero.png">
+      <img id="top-image" style="width: 100%; border-radius: 12px;" src="hero.png">
+      <img id="top-image-2" style="margin-top: 20px; width: 100%; border-radius: 12px; display: none;" src="hero-image-2.png">
     </div>
   </section>
   
@@ -412,16 +459,20 @@ footer strong {
     </div>
   
     <h2>You don't just listen to the music... you're part of it.</h2>
-  <img style="width: 100%; border-radius: 12px; padding-bottom: 20px;" src="clapping.png">
+    <div class="intro-image-wrapper">
+      <img src="clapping.png">
+    </div>
     <p>
-      Hosted and performed live by Gus & Jean, Name That Tune
-      brings the excitement of a musical game show into the room.
+      Name That Tune LIVE brings the excitement and energy of a musical game show to your event or venue!
       Every song is performed live, every round brings a new
       challenge, and every team has a chance to take the lead.
-      From the first familiar notes to the final mystery medley,
-      it's a fully immersive musical experience that brings
-      people together through the songs they know and love.
+      
     </p>
+    <div class="round-card" id="intro-quote">
+    <p style="color: aqua; font-size: 18px;">"From the first familiar notes to the final round,
+      it's a fully immersive musical experience that brings
+      people together through teamwork and competition."</p>
+      </div>
   </section>
   
   <section class="rounds">
@@ -443,8 +494,8 @@ footer strong {
         <h3>Name That Tune</h3>
         <p>
           It starts with the music. Listen to Gus & Jean
-          perform the guitar introduction and see how quickly
-          your team recognizes the song.
+          perform a song clip and see if
+          your team recognizes the song title and/or artist.
         </p>
       </div>
   
@@ -460,29 +511,28 @@ footer strong {
   
       <div class="round-card">
         <div class="round-label">Round 03</div>
-        <h3>Musical Mashup</h3>
+        <h3>Name That Decade</h3>
         <p>
-          Two songs, unexpected combinations, and one musical
-          performance. Can your team identify what's being played?
+          Travel through the decades with songs that defined
+          their time. Your challenge? Remembering who sang them!
         </p>
       </div>
   
       <div class="round-card">
         <div class="round-label">Round 04</div>
-        <h3>Name That Decade</h3>
+        <h3>Name That Intro</h3>
         <p>
-          Travel through the decades with songs that defined
-          their time. Your challenge? Figure out when they belong.
+          Listen to a stripped down guitar intro to a song and see 
+          if you can match it up with its rightful artist and song title.
         </p>
       </div>
   
       <div class="round-card">
         <div class="round-label">Final Round</div>
-        <h3>The Mystery Medley</h3>
+        <h3>Music Mystery</h3>
         <p>
-          The ultimate musical challenge. Listen as the clues
-          unfold and become increasingly recognizable.
-          Can your team put it all together?
+          Hear a song with a different tempo or style than the original. 
+          Put on your thinking cap and see if you can still identify it.  
         </p>
       </div>
   
@@ -491,8 +541,8 @@ footer strong {
   
   <!-- EVENT BOOKING SECTION -->
   <section class="bring-it" id="bring-it">
-    <img style="width: 100%; border-radius: 12px; padding-bottom: 40px;" src="group.png">
-  
+    
+    <img id="bottom-image" style="width: 100%; border-radius: 12px; display: none;" src="hero.png">
     <h2>Bring the Name That Tune LIVE! experience to your event</h2>
   
     <p>
@@ -509,7 +559,7 @@ footer strong {
   
     <a href="mailto:gusandjeanmusic@gmail.com?subject=Name%20That%20Tune%20LIVE%20Inquiry"
        class="button">
-      Contact Gus & Jean →
+      Contact us today! →
     </a>
   
     <div class="email-option">
