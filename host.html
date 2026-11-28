@@ -213,30 +213,31 @@ function renderSubmissions(){
   if(!a)return `<div class="answer-row"><div class="answer-meta"><strong>${esc(t.name)}</strong><small>Not submitted</small></div><span class="pill">Waiting</span></div>`;
 
   const titleDone=a.titlePoints!==null,artistDone=a.artistPoints!==null;
+  const answerLabel=gameData.currentRound===1?"Lyric":"Title";
 
   return `<div class="answer-row">
     <div class="answer-meta">
       <strong>${esc(t.name)}</strong>
       <div>
-      <small>Title: ${esc(a.title)}</small>
-      <small>Artist: ${esc(a.artist)}</small>
+        <small>${answerLabel}: ${esc(a.title)}</small>
+        <small>Artist: ${esc(a.artist)}</small>
       </div>
       <div>
-      <small>Title: ${titleDone?(a.titlePoints?"Correct (+1)":"Incorrect"):"Pending"}</small>
-      <small>Artist: ${artistDone?(a.artistPoints?"Correct (+1)":"Incorrect"):"Pending"}</small>
+        <small>${answerLabel}: ${titleDone?(a.titlePoints?"Correct (+1)":"Incorrect"):"Pending"}</small>
+        <small>Artist: ${artistDone?(a.artistPoints?"Correct (+1)":"Incorrect"):"Pending"}</small>
       </div>
     </div>
+
     <div class="score-buttons">
       <div>
-      <button class="success" ${titleDone?"disabled":""} onclick="scoreAnswer('${t.id}','title',1)">Title ✓</button>
-      <button class="danger" ${titleDone?"disabled":""} onclick="scoreAnswer('${t.id}','title',0)">Title ✕</button>
+        <button class="success" ${titleDone?"disabled":""} onclick="scoreAnswer('${t.id}','title',1)">${answerLabel} ✓</button>
+        <button class="danger" ${titleDone?"disabled":""} onclick="scoreAnswer('${t.id}','title',0)">${answerLabel} ✕</button>
       </div>
-      
       <div>
-      <button class="success" ${artistDone?"disabled":""} onclick="scoreAnswer('${t.id}','artist',1)">Artist ✓</button>
-      <button class="danger" ${artistDone?"disabled":""} onclick="scoreAnswer('${t.id}','artist',0)">Artist ✕</button>
-        </div>
+        <button class="success" ${artistDone?"disabled":""} onclick="scoreAnswer('${t.id}','artist',1)">Artist ✓</button>
+        <button class="danger" ${artistDone?"disabled":""} onclick="scoreAnswer('${t.id}','artist',0)">Artist ✕</button>
       </div>
+    </div>
   </div>`;
  }).join("");
 

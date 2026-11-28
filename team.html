@@ -27,8 +27,12 @@
     <span class="pill" id="roundLabel">Round 1</span><h2 id="songHeading">Get ready</h2>
     <p id="songPrompt">Wait for the host to start the next song.</p>
     <div id="answerForm" class="hidden">
-      <label>Song title</label><input id="songTitle" autocomplete="off" placeholder="What is the song called?">
-      <label>Artist</label><input id="songArtist" autocomplete="off" placeholder="Who performs it?">
+      <label id="titleLabel">Song title</label>
+      <input id="songTitle" autocomplete="off" placeholder="What is the song called?">
+    
+      <label>Artist</label>
+      <input id="songArtist" autocomplete="off" placeholder="Who performs it?">
+    
       <button id="lockBtn" class="full">🔒 Lock in answer</button>
     </div>
     <div id="lockedBox" style="white-space: pre-line;" class="message hidden"></div>
@@ -132,6 +136,15 @@ function renderGame(code){
   $("songHeading").textContent=g.phase==="bonusActive"
     ?"Bonus Song"
     :`Song ${g.currentSong} of ${r.songCount}`;
+  const isRoundTwo=g.currentRound===1;
+
+$("titleLabel").textContent=isRoundTwo
+  ?"Complete the lyric"
+  :"Song title";
+
+$("songTitle").placeholder=isRoundTwo
+  ?"Enter the completed lyric..."
+  :"What is the song called?";  
   $("songCount").textContent=`${g.currentSong}/${r.songCount}`;
   $("totalScore").textContent = currentGame?.phase === "active"
     ? (currentTeam?.roundStartingPoints ?? currentTeam?.totalPoints ?? 0)
@@ -178,7 +191,9 @@ async function loadCurrentAnswer(code,key){
     $("lockedBox").classList.toggle("hidden",!currentAnswer);
     $("answerForm").classList.toggle("hidden",!!currentAnswer||currentGame.phase!=="active");
     if(currentAnswer){
-      $("lockedBox").textContent=`🔒 Answer locked in!\n\nTitle: ${currentAnswer.title}\nArtist: ${currentAnswer.artist}`;
+      const answerLabel=currentGame.currentRound===1?"Lyric":"Title";
+
+      $("lockedBox").textContent=`🔒 Answer locked in!\n\n${answerLabel}: ${currentAnswer.title}\nArtist: ${currentAnswer.artist}`;
       $("teamStatus").textContent="Your answer is locked. Watch for the results at the end of the round!";
     }else{
       $("songTitle").value="";
@@ -189,7 +204,16 @@ async function loadCurrentAnswer(code,key){
 }
 $("lockBtn").onclick=async()=>{
   const title=$("songTitle").value.trim(),artist=$("songArtist").value.trim();
-  if(!title||!artist){showMessage($("teamStatus"),"Enter both the song title and artist before locking in.","error");return;}
+  if(!title||!artist){
+  showMessage(
+    $("teamStatus"),
+    currentGame.currentRound===1
+      ?"Enter the completed lyric and artist before locking in."
+      :"Enter both the song title and artist before locking in.",
+    "error"
+  );
+  return;
+}
   $("lockBtn").disabled=true;
   try{
     const key=answerKey(currentGame);
