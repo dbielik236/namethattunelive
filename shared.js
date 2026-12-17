@@ -8,9 +8,16 @@ const params = new URLSearchParams(location.search);
 const gameCode = (params.get("game") || "").trim().toUpperCase();
 
 function slugCode() {
-  return Math.random().toString(36).slice(2, 6).toUpperCase() +
-         Math.random().toString(36).slice(2, 4).toUpperCase();
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+
+  for (let i = 0; i < 6; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  return code;
 }
+
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"

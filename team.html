@@ -276,7 +276,7 @@ function denseRank(standings,index){
 
 
 function loadLeaderboard(code){
-  const standings=currentGame?.leaderboardSnapshot||[];
+  const standings=(currentGame?.leaderboardSnapshot||[]).filter(t=>!t.hidden);
 
   if(!standings.length){
     $("teamLeaderboard").innerHTML='<p class="muted">No leaderboard available yet.</p>';

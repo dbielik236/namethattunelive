@@ -49,5 +49,5 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}.hidden{display:none!
 }
 
 #hostLeaderboard .leaderboard-buttons button {
-  min-width: 42px;
+  min-width: 82px;
 }
